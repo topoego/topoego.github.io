@@ -7,7 +7,7 @@
 <meta name="description" content="Topology-Aware 4D Gaussian Splatting for Egocentric Videos: the TopoEgo benchmark and the Topo-4DGS method for cutting, assembling, opening and closing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/style.css?v=2">
 </head>
 <body>
 <div class="banner">Local preview — paper, code and benchmark links, the arXiv ID and the BibTeX are placeholders.</div>
@@ -45,7 +45,7 @@
         <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/P02_108.jpg" data-src="static/videos/P02_108.mp4"></video><figcaption><span class="pill fusion">fusion</span><strong>P02_108</strong><span>assembling a mixer</span></figcaption></figure>
         <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/P29_04.jpg" data-src="static/videos/P29_04.mp4"></video><figcaption><span class="pill fusion">fusion</span><strong>P29_04</strong><span>teapot lid</span></figcaption></figure>
         <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/P30_110.jpg" data-src="static/videos/P30_110.mp4"></video><figcaption><span class="pill open">open</span><strong>P30_110</strong><span>opening a lunch box</span></figcaption></figure>
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/P07_116.jpg" data-src="static/videos/P07_116.mp4"></video><figcaption><span class="pill close">close</span><strong>P07_116</strong><span>closing a pot</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/P07_116.jpg" data-src="static/videos/P07_116.mp4?v=2"></video><figcaption><span class="pill close">close</span><strong>P07_116</strong><span>closing a pot</span></figcaption></figure>
       </div>
       <button class="arrow prev" type="button" aria-label="Previous clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 6.4 13.9 5 7 12l6.9 7 1.5-1.4L9.9 12z"/></svg></button>
       <button class="arrow next" type="button" aria-label="Next clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 6.4 10.1 5l6.9 7-6.9 7-1.5-1.4 5.5-5.6z"/></svg></button>
@@ -164,15 +164,19 @@
     const vids = slides.map(s => s.querySelector('video'));
     const dots = c.querySelector('.dots');
     const counter = c.querySelector('.counter');
-    let cur = 0, onScreen = false;
+    let cur = 0, target = 0, onScreen = false;   // target: where the last click asked to go (rapid clicks accumulate)
 
     const show = k => {
-      cur = k;
+      cur = target = k;
       [...dots.children].forEach((d, j) => d.setAttribute('aria-current', j === k ? 'true' : 'false'));
       counter.textContent = `${k + 1} / ${slides.length}`;
       vids.forEach((v, j) => (j === k && onScreen) ? playVideo(v) : v.pause());
     };
-    const go = k => track.scrollTo({left: slides[(k + slides.length) % slides.length].offsetLeft, behavior: reduced ? 'auto' : 'smooth'});
+    const go = k => {
+      target = (k + slides.length) % slides.length;
+      const jump = Math.abs(target - cur) > 1;   // wrap-around and dot jumps are instant, neighbours slide
+      track.scrollTo({left: slides[target].offsetLeft - slides[0].offsetLeft, behavior: (reduced || jump) ? 'auto' : 'smooth'});
+    };
 
     slides.forEach((s, k) => {
       s.setAttribute('aria-roledescription', 'slide');
@@ -182,17 +186,18 @@
       b.addEventListener('click', () => go(k));
       dots.appendChild(b);
     });
-    c.querySelector('.prev').addEventListener('click', () => go(cur - 1));
-    c.querySelector('.next').addEventListener('click', () => go(cur + 1));
+    c.querySelector('.prev').addEventListener('click', () => go(target - 1));
+    c.querySelector('.next').addEventListener('click', () => go(target + 1));
     track.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(target + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(target - 1); }
     });
 
-    // which slide is in view inside the track (after a swipe, an arrow click or a dot)
-    const inTrack = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(slides.indexOf(e.target)); }),
-      {root: track, threshold: 0.6});
-    slides.forEach(s => inTrack.observe(s));
+    // which slide is in view: read it off the scroll position (swipe, arrow, dot or keyboard all end up here)
+    const idx = () => Math.round(track.scrollLeft / slides[0].getBoundingClientRect().width);
+    let settle;
+    track.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => show(idx()), 80); }, {passive: true});
+    track.addEventListener('scrollend', () => { clearTimeout(settle); show(idx()); });
 
     // play only while the carousel itself is on the page
     new IntersectionObserver(es => es.forEach(e => { onScreen = e.isIntersecting; show(cur); }),
