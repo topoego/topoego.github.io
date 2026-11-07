@@ -16,7 +16,7 @@ a:hover{text-decoration:underline}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 .prose{max-width:76ch;margin-left:auto;margin-right:auto;text-align:justify}
 header.hero{padding:56px 0 20px;text-align:center}
-h1{font-weight:700;font-size:clamp(30px,4.2vw,46px);line-height:1.15;margin:0 auto 20px;max-width:24ch;text-wrap:balance}
+h1{font-weight:700;font-size:clamp(30px,3.6vw,44px);line-height:1.15;margin:0 auto 20px;text-wrap:balance}
 .authors{font-size:20px;margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
 .authors sup,.affil sup{font-size:.6em;color:var(--ink-3);margin-left:1px}
 .affil{color:var(--ink-2);margin:0 0 22px;font-size:17px}
@@ -24,7 +24,7 @@ h1{font-weight:700;font-size:clamp(30px,4.2vw,46px);line-height:1.15;margin:0 au
 .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:15px;border:1px solid var(--btn)}
 .btn:hover{text-decoration:none;opacity:.9}
 .btn.disabled{opacity:.5;pointer-events:none}
-.btn svg{width:16px;height:16px;fill:currentColor}
+.btn i{font-size:15px}
 figure{margin:0}
 figure img,figure video{display:block;width:100%;height:auto;border-radius:6px;background:var(--band)}
 figcaption{font-size:15px;color:var(--ink-2);margin-top:10px;line-height:1.45;text-align:center}
