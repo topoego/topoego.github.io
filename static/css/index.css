@@ -99,3 +99,7 @@ body {
 .results-table thead tr.group th { text-align: center; border-bottom: none; }
 .results-table tr.ours td { font-weight: 700; background: #eef4fc; }
 .results-table td.best { color: #3273dc; font-weight: 700; }
+
+/* the dataset figure's source frames are small; showing it narrower keeps them near 1:1 */
+.dataset-figure img { display: block; max-width: 700px; margin: 0 auto; }
+.dataset-figure .figure-caption { max-width: 760px; margin-left: auto; margin-right: auto; }
