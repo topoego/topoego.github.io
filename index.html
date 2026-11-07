@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Topo-4DGS</title>
 <meta name="description" content="Topology-Aware 4D Gaussian Splatting for Egocentric Videos: the TopoEgo benchmark and the Topo-4DGS method for cutting, assembling, opening and closing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="static/style.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="static/style.css?v=3">
 </head>
 <body>
-<div class="banner">Local preview — paper, code and benchmark links, the arXiv ID and the BibTeX are placeholders.</div>
 
 <header class="hero wrap">
   <h1>Topology-Aware 4D Gaussian Splatting for Egocentric Videos</h1>
@@ -23,8 +23,8 @@
   <p class="affil"><sup>1</sup>Bocconi University &nbsp;&middot;&nbsp; <sup>2</sup>Technical University of Munich &nbsp;&middot;&nbsp; <sup>3</sup>Google</p>
   <div class="buttons">
     <a class="btn disabled" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 11h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/></svg>Paper (arXiv soon)</a>
-    <a class="btn ghost disabled" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z"/></svg>Code (coming soon)</a>
-    <a class="btn ghost disabled" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zm0 6h16v4H4zm0 6h16v4H4z"/></svg>Benchmark (coming soon)</a>
+    <a class="btn disabled" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z"/></svg>Code (coming soon)</a>
+    <a class="btn disabled" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zm0 6h16v4H4zm0 6h16v4H4z"/></svg>Benchmark (coming soon)</a>
   </div>
   <figure class="teaser">
     <img src="static/images/teaser.png" alt="Teaser: egocentric interactions with topological changes reconstructed by Topo-4DGS" width="2000" height="504">
@@ -32,48 +32,53 @@
   </figure>
 </header>
 
-<main class="wrap">
+<main>
 
-<section id="results-ek">
+<section id="results-ek" class="band">
+  <div class="wrap">
   <h2>Results on TopoEgo — EPIC-KITCHENS</h2>
   <p class="legend">Each clip: ground truth, <strong>Topo-4DGS (ours)</strong>, Deformable 3DGS, EgoGaussian, 4DGS, DeGauss. Playback slows down over the annotated event.</p>
   <div class="carousel" aria-roledescription="carousel" aria-label="EPIC-KITCHENS results">
     <div class="viewport">
       <div class="track" tabindex="0">
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/P02_122.jpg" data-src="static/videos/P02_122.mp4"></video><figcaption><span class="pill fission">fission</span><strong>P02_122</strong><span>cracking an egg</span></figcaption></figure>
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/P06_110.jpg" data-src="static/videos/P06_110.mp4"></video><figcaption><span class="pill fission">fission</span><strong>P06_110</strong><span>cutting a pizza</span></figcaption></figure>
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/P02_108.jpg" data-src="static/videos/P02_108.mp4"></video><figcaption><span class="pill fusion">fusion</span><strong>P02_108</strong><span>assembling a mixer</span></figcaption></figure>
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/P29_04.jpg" data-src="static/videos/P29_04.mp4"></video><figcaption><span class="pill fusion">fusion</span><strong>P29_04</strong><span>teapot lid</span></figcaption></figure>
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/P30_110.jpg" data-src="static/videos/P30_110.mp4"></video><figcaption><span class="pill open">open</span><strong>P30_110</strong><span>opening a lunch box</span></figcaption></figure>
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/P07_116.jpg" data-src="static/videos/P07_116.mp4?v=2"></video><figcaption><span class="pill close">close</span><strong>P07_116</strong><span>closing a pot</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="auto" poster="static/posters/P02_122.jpg" src="static/videos/P02_122.mp4"></video><figcaption><span class="pill fission">fission</span><strong>P02_122</strong><span>cracking an egg</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="auto" poster="static/posters/P06_110.jpg" src="static/videos/P06_110.mp4"></video><figcaption><span class="pill fission">fission</span><strong>P06_110</strong><span>cutting a pizza</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="auto" poster="static/posters/P02_108.jpg" src="static/videos/P02_108.mp4"></video><figcaption><span class="pill fusion">fusion</span><strong>P02_108</strong><span>assembling a mixer</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="auto" poster="static/posters/P29_04.jpg" src="static/videos/P29_04.mp4"></video><figcaption><span class="pill fusion">fusion</span><strong>P29_04</strong><span>teapot lid</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="auto" poster="static/posters/P30_110.jpg" src="static/videos/P30_110.mp4"></video><figcaption><span class="pill open">open</span><strong>P30_110</strong><span>opening a lunch box</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="auto" poster="static/posters/P07_116.jpg" src="static/videos/P07_116.mp4?v=2"></video><figcaption><span class="pill close">close</span><strong>P07_116</strong><span>closing a pot</span></figcaption></figure>
       </div>
       <button class="arrow prev" type="button" aria-label="Previous clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 6.4 13.9 5 7 12l6.9 7 1.5-1.4L9.9 12z"/></svg></button>
       <button class="arrow next" type="button" aria-label="Next clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 6.4 10.1 5l6.9 7-6.9 7-1.5-1.4 5.5-5.6z"/></svg></button>
     </div>
     <div class="nav"><div class="dots"></div><span class="counter"></span></div>
   </div>
+  </div>
 </section>
 
 <section id="results-ego4d">
+  <div class="wrap">
   <h2>Results on TopoEgo — Ego4D</h2>
   <p class="legend">Same layout. Ego4D clips are longer and more varied; the benchmark keeps the four event families balanced across both sources.</p>
   <div class="carousel" aria-roledescription="carousel" aria-label="Ego4D results">
     <div class="viewport">
       <div class="track" tabindex="0">
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/68b90b42.jpg" data-src="static/videos/68b90b42.mp4"></video><figcaption><span class="pill fission">fission</span><strong>68b90b42</strong><span>cracking an egg</span></figcaption></figure>
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/8c335aa9.jpg" data-src="static/videos/8c335aa9.mp4"></video><figcaption><span class="pill fusion">fusion</span><strong>8c335aa9</strong><span>joining wood</span></figcaption></figure>
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/47bb1fd4.jpg" data-src="static/videos/47bb1fd4.mp4"></video><figcaption><span class="pill open">open</span><strong>47bb1fd4</strong><span>opening a sugar container</span></figcaption></figure>
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/672c902a.jpg" data-src="static/videos/672c902a.mp4"></video><figcaption><span class="pill close">close</span><strong>672c902a</strong><span>closing a pot</span></figcaption></figure>
-        <figure class="slide"><video muted loop playsinline preload="none" poster="static/posters/200a8_container.jpg" data-src="static/videos/200a8_container.mp4"></video><figcaption><span class="pill close">close</span><strong>200a8</strong><span>closing a container</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="auto" poster="static/posters/68b90b42.jpg" src="static/videos/68b90b42.mp4"></video><figcaption><span class="pill fission">fission</span><strong>68b90b42</strong><span>cracking an egg</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="auto" poster="static/posters/8c335aa9.jpg" src="static/videos/8c335aa9.mp4"></video><figcaption><span class="pill fusion">fusion</span><strong>8c335aa9</strong><span>joining wood</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="auto" poster="static/posters/47bb1fd4.jpg" src="static/videos/47bb1fd4.mp4"></video><figcaption><span class="pill open">open</span><strong>47bb1fd4</strong><span>opening a sugar container</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="auto" poster="static/posters/672c902a.jpg" src="static/videos/672c902a.mp4"></video><figcaption><span class="pill close">close</span><strong>672c902a</strong><span>closing a pot</span></figcaption></figure>
+        <figure class="slide"><video muted loop playsinline preload="auto" poster="static/posters/200a8_container.jpg" src="static/videos/200a8_container.mp4"></video><figcaption><span class="pill close">close</span><strong>200a8</strong><span>closing a container</span></figcaption></figure>
       </div>
       <button class="arrow prev" type="button" aria-label="Previous clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 6.4 13.9 5 7 12l6.9 7 1.5-1.4L9.9 12z"/></svg></button>
       <button class="arrow next" type="button" aria-label="Next clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 6.4 10.1 5l6.9 7-6.9 7-1.5-1.4 5.5-5.6z"/></svg></button>
     </div>
     <div class="nav"><div class="dots"></div><span class="counter"></span></div>
   </div>
+  </div>
 </section>
 
-<section id="method">
+<section id="method" class="band">
+  <div class="wrap">
   <h2>Pipeline of Topo-4DGS</h2>
   <figure>
     <img src="static/images/framework.png" alt="Method overview of Topo-4DGS" width="2000" height="1341" loading="lazy">
@@ -87,9 +92,11 @@
     <li>State-of-the-art results across topological events, with the largest gains after the event boundary, where fixed-topology assumptions fail most severely.</li>
   </ul>
   </div>
+  </div>
 </section>
 
 <section id="benchmark">
+  <div class="wrap">
   <h2>The TopoEgo benchmark</h2>
   <p class="lead prose">Clips from <strong>EPIC-KITCHENS</strong> and <strong>Ego4D</strong> in which an object changes topology, annotated with the event frame, the event family and per-part masks. Four families:
     <span class="pill fission">fission</span> <span class="pill fusion">fusion</span> <span class="pill open">open</span> <span class="pill close">close</span>.</p>
@@ -103,11 +110,13 @@
     <img src="static/images/dataset.png" alt="Examples from the TopoEgo benchmark" width="2000" height="1631" loading="lazy">
     <figcaption>TopoEgo examples. Benchmark annotations and the scripts that rebuild every clip from the official EPIC-KITCHENS and Ego4D releases will be released with the code.</figcaption>
   </figure>
+  </div>
 </section>
 
-<section id="quantitative">
+<section id="quantitative" class="band">
+  <div class="wrap">
   <h2>Quantitative results</h2>
-  <p class="prose">Object-region PSNR (higher is better) per event family and source dataset, plus a control set of rigid objects without topological events. Best result per column in colour.</p>
+  <p class="legend">Object-region PSNR (higher is better) per event family and source dataset, plus a control set of rigid objects without topological events. Best result per column in colour.</p>
   <div class="tablewrap">
   <table>
     <thead>
@@ -130,17 +139,21 @@
     <img src="static/images/cutouts_horizontal.png" alt="Qualitative cut-outs after the topology event" width="2400" height="641" loading="lazy">
     <figcaption>Post-event cut-outs. Where a fixed-topology model smears the separated or newly exposed surface, Topo-4DGS keeps the parts distinct.</figcaption>
   </figure>
+  </div>
 </section>
 
 <section id="abstract">
+  <div class="wrap">
   <h2>Abstract</h2>
   <div class="prose">
   <p>Reconstructing dynamic scenes and objects from monocular egocentric video is crucial for embodied AI, yet existing 4D Gaussian Splatting (4DGS) approaches struggle with everyday interactions involving topological changes, such as cutting, assembly, opening, or closing. Since 4DGS methods rely on deforming a fixed representation, events that split, merge, or reveal surfaces cause severe visual artifacts.</p>
   <p>To address this challenge, we introduce <strong>TopoEgo</strong>, the first benchmark dedicated to topological changes in egocentric video (covering fission, fusion, open, and close), alongside <strong>Topo-4DGS</strong>, a topology-aware reconstruction method. Topo-4DGS jointly models part-level motion and time-varying surface support by assigning independent rigid transformations to interacting parts and dynamically activating or deactivating Gaussians as surfaces appear, disappear, or separate. Extensive experiments demonstrate that Topo-4DGS significantly outperforms state-of-the-art 4DGS approaches across topological changes, especially on post-event frames. Code and data will be made publicly available.</p>
   </div>
+  </div>
 </section>
 
-<section id="bibtex">
+<section id="bibtex" class="band">
+  <div class="wrap">
   <h2>BibTeX</h2>
 <pre>@article{vanni2026topo4dgs,
   title   = {Topology-Aware 4D Gaussian Splatting for Egocentric Videos},
@@ -148,39 +161,49 @@
   journal = {arXiv preprint arXiv:XXXX.XXXXX},
   year    = {2026}
 }</pre>
+  </div>
 </section>
 
 </main>
-<footer>Page template inspired by the <a href="https://nerfies.github.io">Nerfies</a> project page.</footer>
+<footer></footer>
 
 <script>
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const playVideo = v => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); };
+  const play = v => v.play().catch(() => {});
 
   document.querySelectorAll('.carousel').forEach(c => {
     const track = c.querySelector('.track');
     const slides = [...track.children];
     const vids = slides.map(s => s.querySelector('video'));
+    const n = slides.length;
     const dots = c.querySelector('.dots');
     const counter = c.querySelector('.counter');
     let cur = 0, target = 0, onScreen = false;   // target: where the last click asked to go (rapid clicks accumulate)
+    const width = () => slides[0].getBoundingClientRect().width;
 
+    // the shown clip and the one it is sliding from/to both run, so the incoming clip is already moving
+    const sync = () => {
+      const f = track.scrollLeft / width();
+      const live = new Set([cur, target, Math.floor(f), Math.ceil(f)].map(k => ((k % n) + n) % n));
+      vids.forEach((v, j) => (onScreen && live.has(j)) ? play(v) : v.pause());
+    };
     const show = k => {
       cur = target = k;
       [...dots.children].forEach((d, j) => d.setAttribute('aria-current', j === k ? 'true' : 'false'));
-      counter.textContent = `${k + 1} / ${slides.length}`;
-      vids.forEach((v, j) => (j === k && onScreen) ? playVideo(v) : v.pause());
+      counter.textContent = `${k + 1} / ${n}`;
+      sync();
     };
     const go = k => {
-      target = (k + slides.length) % slides.length;
+      target = ((k % n) + n) % n;
       const jump = Math.abs(target - cur) > 1;   // wrap-around and dot jumps are instant, neighbours slide
+      sync();
       track.scrollTo({left: slides[target].offsetLeft - slides[0].offsetLeft, behavior: (reduced || jump) ? 'auto' : 'smooth'});
     };
 
     slides.forEach((s, k) => {
       s.setAttribute('aria-roledescription', 'slide');
-      s.setAttribute('aria-label', `${k + 1} of ${slides.length}`);
+      s.setAttribute('aria-label', `${k + 1} of ${n}`);
       const b = document.createElement('button');
       b.type = 'button'; b.setAttribute('aria-label', `Go to clip ${k + 1}`);
       b.addEventListener('click', () => go(k));
@@ -194,13 +217,13 @@
     });
 
     // which slide is in view: read it off the scroll position (swipe, arrow, dot or keyboard all end up here)
-    const idx = () => Math.round(track.scrollLeft / slides[0].getBoundingClientRect().width);
+    const idx = () => Math.round(track.scrollLeft / width());
     let settle;
-    track.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => show(idx()), 80); }, {passive: true});
+    track.addEventListener('scroll', () => { sync(); clearTimeout(settle); settle = setTimeout(() => show(idx()), 80); }, {passive: true});
     track.addEventListener('scrollend', () => { clearTimeout(settle); show(idx()); });
 
     // play only while the carousel itself is on the page
-    new IntersectionObserver(es => es.forEach(e => { onScreen = e.isIntersecting; show(cur); }),
+    new IntersectionObserver(es => es.forEach(e => { onScreen = e.isIntersecting; sync(); }),
       {rootMargin: '100px'}).observe(c);
     show(0);
   });
