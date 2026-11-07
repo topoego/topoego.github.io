@@ -1,0 +1,101 @@
+/* Nerfies project-page template styles (CC BY-SA 4.0, https://nerfies.github.io) with
+   the SuperFlex tweaks (black buttons) and a few additions for this page at the end. */
+body {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.footer .icon-link {
+    font-size: 25px;
+    color: #000;
+}
+
+.link-block a {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.publication-links .button.is-dark {
+    background-color: #000;
+    color: #fff;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.teaser {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-title {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors a {
+   color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+    text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.results-carousel {
+  overflow: hidden;
+}
+
+.results-carousel .item {
+  margin: 5px;
+  overflow: hidden;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  padding: 0;
+  font-size: 0;
+}
+
+.results-carousel video {
+  margin: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 600;
+  background: #111;
+}
+
+/* --- additions for this page --- */
+.results-carousel .clip-caption {
+  font-size: 15px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #4a4a4a;
+}
+.results-carousel .clip-caption .tag { margin-right: 8px; vertical-align: middle; }
+.results-carousel .clip-caption code { background: #f5f5f5; color: #363636; margin-right: 8px; }
+.results-carousel .slider-navigation-previous,
+.results-carousel .slider-navigation-next { background-color: #fff; }
+/* the template's dots sit over the bottom of the item in white; give them their own strip */
+.results-carousel .slider { padding-bottom: 30px; }
+.results-carousel .slider-pagination .slider-page { background: #c9c9c9; }
+.results-carousel .slider-pagination .slider-page.is-active { background: #3273dc; }
+
+.clip-legend { color: #7a7a7a; font-size: 15px; margin-bottom: 1rem; }
+
+.benchmark-stats .heading { font-size: 13px; }
+.benchmark-stats .title { font-size: 2rem; }
+
+.figure-caption { font-size: 15px; color: #4a4a4a; margin-top: .5rem; }
+
+.table-container { border: 1px solid #dbdbdb; border-radius: 6px; }
+.results-table td, .results-table th { white-space: nowrap; text-align: right; vertical-align: middle; }
+.results-table td:first-child, .results-table th:first-child { text-align: left; }
+.results-table thead tr.group th { text-align: center; border-bottom: none; }
+.results-table tr.ours td { font-weight: 700; background: #eef4fc; }
+.results-table td.best { color: #3273dc; font-weight: 700; }
