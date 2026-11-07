@@ -112,6 +112,26 @@
   </div>
 </section>
 
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Method Overview</h2>
+        <div class="content has-text-justified">
+          <img src="./static/images/framework.png" alt="Method overview of Topo-4DGS" width="2000" height="1341" loading="lazy">
+          <p><strong>Overview of Topo-4DGS.</strong> At the event time, Motion Bifurcation transitions the object from a single rigid motion to K piecewise-rigid trajectories. The Spacetime Clustering Field combines the learned Spatial Branch with the event-gated Temporal Branch to softly route the object Gaussians to the corresponding motion branches. Topological Boundary Resolution creates support for newly formed or exposed surfaces and temporally deactivates obsolete or concealed support.</p>
+          <p><strong>Contributions.</strong></p>
+          <ul>
+            <li><strong>TopoEgo</strong>, a real-world benchmark for egocentric topological reconstruction, comprising 24 in-the-wild sequences with 36 dynamic objects, 34 annotated events, topology configurations, camera poses, hand-object masks, and standardized evaluation protocols.</li>
+            <li><strong>Topo-4DGS</strong>, an event-conditioned representation for topology-aware 4D reconstruction, jointly modeling part-motion bifurcation and evolving surface support.</li>
+            <li>State-of-the-art performance across topological events, with the largest gains after event boundaries, where fixed-topology assumptions fail most severely.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="hero is-light is-small">
   <div class="hero-body">
     <div class="container is-max-widescreen has-text-centered">
@@ -140,26 +160,6 @@
         <div class="item"><video autoplay muted loop playsinline preload="auto" poster="./static/posters/47bb1fd4.jpg"><source src="./static/videos/47bb1fd4.mp4" type="video/mp4"></video><div class="clip-caption"><span class="tag is-success">open</span><code>47bb1fd4</code>opening a sugar container</div></div>
         <div class="item"><video autoplay muted loop playsinline preload="auto" poster="./static/posters/672c902a.jpg"><source src="./static/videos/672c902a.mp4" type="video/mp4"></video><div class="clip-caption"><span class="tag is-danger">close</span><code>672c902a</code>closing a pot</div></div>
         <div class="item"><video autoplay muted loop playsinline preload="auto" poster="./static/posters/200a8_container.jpg"><source src="./static/videos/200a8_container.mp4" type="video/mp4"></video><div class="clip-caption"><span class="tag is-danger">close</span><code>200a8</code>closing a container</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-3">Method Overview</h2>
-        <div class="content has-text-justified">
-          <img src="./static/images/framework.png" alt="Method overview of Topo-4DGS" width="2000" height="1341" loading="lazy">
-          <p><strong>Overview of Topo-4DGS.</strong> At the event time, Motion Bifurcation transitions the object from a single rigid motion to K piecewise-rigid trajectories. The Spacetime Clustering Field combines the learned Spatial Branch with the event-gated Temporal Branch to softly route the object Gaussians to the corresponding motion branches. Topological Boundary Resolution creates support for newly formed or exposed surfaces and temporally deactivates obsolete or concealed support.</p>
-          <p><strong>Contributions.</strong></p>
-          <ul>
-            <li><strong>TopoEgo</strong>, a real-world benchmark for egocentric topological reconstruction, comprising 24 in-the-wild sequences with 36 dynamic objects, 34 annotated events, topology configurations, camera poses, hand-object masks, and standardized evaluation protocols.</li>
-            <li><strong>Topo-4DGS</strong>, an event-conditioned representation for topology-aware 4D reconstruction, jointly modeling part-motion bifurcation and evolving surface support.</li>
-            <li>State-of-the-art performance across topological events, with the largest gains after event boundaries, where fixed-topology assumptions fail most severely.</li>
-          </ul>
-        </div>
       </div>
     </div>
   </div>
