@@ -78,6 +78,19 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Reconstructing dynamic scenes and objects from monocular egocentric video is crucial for embodied AI, yet existing 4D Gaussian Splatting (4DGS) approaches struggle with everyday interactions involving topological changes, such as cutting, assembly, opening, or closing. Since 4DGS methods rely on deforming a fixed representation, events that split, merge, or reveal surfaces cause severe visual artifacts. To address this challenge, we introduce <strong>TopoEgo</strong>, the first benchmark dedicated to topological changes in egocentric video (covering fission, fusion, open, and close), alongside <strong>Topo-4DGS</strong>, a topology-aware reconstruction method. Topo-4DGS jointly models part-level motion and time-varying surface support by assigning independent rigid transformations to interacting parts and dynamically activating or deactivating Gaussians as surfaces appear, disappear, or separate. Extensive experiments demonstrate that Topo-4DGS significantly outperforms state-of-the-art 4DGS approaches across topological changes, especially on post-event frames. Code and data will be made publicly available.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
         <h2 class="title is-3">The TopoEgo benchmark</h2>
         <div class="content has-text-justified">
           <p>TopoEgo is curated from <strong>EPIC-KITCHENS</strong> and <strong>Ego4D</strong>. Each clip contains an object that changes topology through one of four event families, <span class="tag is-warning">fission</span> <span class="tag is-info">fusion</span> <span class="tag is-success">open</span> <span class="tag is-danger">close</span>. Every event is annotated with its event time, its event family, and the piece configuration of the object. Every clip comes with camera poses and hand-object masks.</p>
@@ -179,19 +192,6 @@
         <div class="content has-text-justified" style="margin-top:1.5rem">
           <img src="./static/images/cutouts_horizontal.png" alt="Object-only reconstruction across repeated topological changes" width="2400" height="641" loading="lazy">
           <p class="figure-caption has-text-centered">Object-only reconstruction across repeated topological changes, compared with EgoGaussian, the only baseline that also reconstructs objects alone. Left, three successive fission events. Right, open and close.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>Reconstructing dynamic scenes and objects from monocular egocentric video is crucial for embodied AI, yet existing 4D Gaussian Splatting (4DGS) approaches struggle with everyday interactions involving topological changes, such as cutting, assembly, opening, or closing. Since 4DGS methods rely on deforming a fixed representation, events that split, merge, or reveal surfaces cause severe visual artifacts. To address this challenge, we introduce <strong>TopoEgo</strong>, the first benchmark dedicated to topological changes in egocentric video (covering fission, fusion, open, and close), alongside <strong>Topo-4DGS</strong>, a topology-aware reconstruction method. Topo-4DGS jointly models part-level motion and time-varying surface support by assigning independent rigid transformations to interacting parts and dynamically activating or deactivating Gaussians as surfaces appear, disappear, or separate. Extensive experiments demonstrate that Topo-4DGS significantly outperforms state-of-the-art 4DGS approaches across topological changes, especially on post-event frames. Code and data will be made publicly available.</p>
         </div>
       </div>
     </div>
